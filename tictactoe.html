@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tic Tac Toe</title>
+    <link rel="stylesheet" href="tictactoe.css">
+</head>
+<body>
+<h2>Tic Tac Toe</h2>
+<table id="screen"></table>
+</body>
+</html>
+
+<script>
+    let arr = [
+        ["", "", ""],
+        ["", "", ""],
+        ["", "", ""]
+    ];
+
+    let player = "X";
+
+    function drawScreen() {
+        let html = "";
+        for (let i = 0; i < arr.length; i++) {
+            html += "<tr>";
+            for (let j = 0; j < arr[i].length; j++) {
+                const cell = arr[i][j] === "" ? "&nbsp;" : arr[i][j];
+                html += `<td onclick="play(${i},${j})">${cell}</td>`;
+            }
+            html += "</tr>";
+        }
+        document.getElementById("screen").innerHTML = html;
+    }
+
+    function play(x, y) {
+        if (arr[x][y] !== "") return;
+
+        arr[x][y] = player;
+
+        if (checkWin()) {
+            alert(` Player ${player} thắng!`);
+            resetGame();
+            return;
+        }
+
+
+        player = (player === "X") ? "O" : "X";
+        drawScreen();
+    }
+
+    function checkWin() {
+
+        for (let i = 0; i < 3; i++) {
+            if (arr[i][0] !== "" && arr[i][0] === arr[i][1] && arr[i][1] === arr[i][2]) {
+                return true;
+            }
+        }
+
+
+        for (let j = 0; j < 3; j++) {
+            if (arr[0][j] !== "" && arr[0][j] === arr[1][j] && arr[1][j] === arr[2][j]) {
+                return true;
+            }
+        }
+
+
+        if (arr[1][1] !== "" &&
+            ((arr[0][0] === arr[1][1] && arr[1][1] === arr[2][2]) ||
+                (arr[0][2] === arr[1][1] && arr[1][1] === arr[2][0]))) {
+            return true;
+        }
+
+        return false;
+    }
+
+    function resetGame() {
+        arr = [
+            ["", "", ""],
+            ["", "", ""],
+            ["", "", ""]
+        ];
+        player = "X";
+        drawScreen();
+    }
+
+    drawScreen();
+</script>
